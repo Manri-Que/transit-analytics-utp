@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MoviSiniestros - Evaluar Tramo</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>MOVISINIESTROS</h2>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/cargar}">Cargar Datasets</a>
+        <a th:href="@{/evaluar}" class="active">Evaluar Tramo</a>
+        <a th:href="@{/reportes}">Reportes SUTRAN</a>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h1>Evaluación de Riesgo por Tramo (Semáforo)</h1>
+            <form th:action="@{/evaluar}" method="post">
+                <div class="form-group">
+                    <label>Nombre de la Vía / Carretera:</label>
+                    <input type="text" name="via" placeholder="Ej. Panamericana Sur (PE-1S)" required>
+                </div>
+                <div class="form-group">
+                    <label>Cantidad de Siniestros (SUTRAN):</label>
+                    <input type="number" name="siniestros" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Total de Fallecidos (SUTRAN):</label>
+                    <input type="number" name="fallecidos" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Víctimas Vulnerables - Adultos Mayores/Niños (SINADEF):</label>
+                    <input type="number" name="vulnerables" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Siniestros con Motos sin Licencia (MPMC):</label>
+                    <input type="number" name="motosInformales" min="0" required>
+                </div>
+                <button type="submit" class="btn-primary">Calcular Indicadores</button>
+            </form>
+
+            <!-- Resultado dinámico del Semáforo -->
+            <div th:if="${tlc != null}" th:class="${claseAlerta}">
+                <h3 th:text="'Resultado para: ' + ${via}"></h3>
+                <p><strong>Tasa de Letalidad (TLC):</strong> <span th:text="${#numbers.formatDecimal(tlc, 1, 2)} + '%'"></span></p>
+                <p><strong>Índice de Vulnerabilidad Demográfica (IVD-S):</strong> <span th:text="${#numbers.formatDecimal(ivds, 1, 2)} + '%'"></span></p>
+                <p><strong>Tasa de Colisión con Vehículos Menores Informales (TC-VMI):</strong> <span th:text="${#numbers.formatDecimal(tcvmi, 1, 2)} + '%'"></span></p>
+                <p><strong>Diagnóstico:</strong> <span th:text="${diagnostico}"></span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

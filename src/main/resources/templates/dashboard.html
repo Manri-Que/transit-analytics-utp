@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MoviSiniestros - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>MOVISINIESTROS</h2>
+        <a th:href="@{/dashboard}" class="active">Dashboard</a>
+        <a th:href="@{/cargar}">Cargar Datasets</a>
+        <a th:href="@{/evaluar}">Evaluar Tramo</a>
+        <a th:href="@{/reportes}">Reportes SUTRAN</a>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h1>Panel de Analítica Vial</h1>
+            <p>Resumen consolidado de la integración SUTRAN, SINADEF (MINSA) y Licencias Clase B (MPMC).</p>
+
+            <div class="kpi-grid">
+                <div class="kpi-box">
+                    <h3>Tramos Evaluados</h3>
+                    <p>3 Vías</p>
+                </div>
+                <div class="kpi-box">
+                    <h3>Total Siniestros / Fallecidos</h3>
+                    <p>8 / 12</p>
+                </div>
+                <div class="kpi-box">
+                    <h3>Puntos Negros Críticos</h3>
+                    <p style="color: #dc2626;">2 Tramos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

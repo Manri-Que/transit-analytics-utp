@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MoviSiniestros - Reportes</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>MOVISINIESTROS</h2>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/cargar}">Cargar Datasets</a>
+        <a th:href="@{/evaluar}">Evaluar Tramo</a>
+        <a th:href="@{/reportes}" class="active">Reportes SUTRAN</a>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h1>Reporte Consolidado de Indicadores Viales</h1>
+            <p>Cruce analítico de siniestralidad, vulnerabilidad demográfica (SINADEF) e informalidad (MPMC).</p>
+
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left;">
+                <thead>
+                    <tr style="background-color: #1e293b; color: white;">
+                        <th style="padding: 10px;">Código Vía</th>
+                        <th style="padding: 10px;">Carretera</th>
+                        <th style="padding: 10px;">Siniestros</th>
+                        <th style="padding: 10px;">Fallecidos</th>
+                        <th style="padding: 10px;">TLC (%)</th>
+                        <th style="padding: 10px;">IVD-S (%)</th>
+                        <th style="padding: 10px;">TC-VMI (%)</th>
+                        <th style="padding: 10px;">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                        <td style="padding: 10px;">PE-1N</td>
+                        <td style="padding: 10px;">Panamericana Norte</td>
+                        <td style="padding: 10px;">3</td>
+                        <td style="padding: 10px;">2</td>
+                        <td style="padding: 10px;">66.67%</td>
+                        <td style="padding: 10px;">0.00%</td>
+                        <td style="padding: 10px;">0.00%</td>
+                        <td style="padding: 10px; color: #ca8a04; font-weight: bold;">Riesgo Medio</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                        <td style="padding: 10px;">PE-1S</td>
+                        <td style="padding: 10px;">Panamericana Sur</td>
+                        <td style="padding: 10px;">2</td>
+                        <td style="padding: 10px;">6</td>
+                        <td style="padding: 10px;">300.00%</td>
+                        <td style="padding: 10px;">66.67%</td>
+                        <td style="padding: 10px;">50.00%</td>
+                        <td style="padding: 10px; color: #dc2626; font-weight: bold;">Punto Negro</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                        <td style="padding: 10px;">PE-22</td>
+                        <td style="padding: 10px;">Carretera Central</td>
+                        <td style="padding: 10px;">3</td>
+                        <td style="padding: 10px;">4</td>
+                        <td style="padding: 10px;">133.33%</td>
+                        <td style="padding: 10px;">75.00%</td>
+                        <td style="padding: 10px;">66.67%</td>
+                        <td style="padding: 10px; color: #dc2626; font-weight: bold;">Punto Negro</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 20px;">
+                <button onclick="window.print()" style="background-color: #dc2626; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                    Exportar Reporte a PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

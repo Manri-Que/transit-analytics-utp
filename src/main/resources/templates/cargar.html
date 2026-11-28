@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MoviSiniestros - Cargar Datasets</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>MOVISINIESTROS</h2>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/cargar}" class="active">Cargar Datasets</a>
+        <a th:href="@{/evaluar}">Evaluar Tramo</a>
+        <a th:href="@{/reportes}">Reportes SUTRAN</a>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h1>Integración ETL de Datasets Abiertos</h1>
+            <p>Sube el archivo consolidado (SUTRAN + SINADEF + Licencias MPMC) en formato CSV.</p>
+            
+            <form th:action="@{/cargar}" method="post" enctype="multipart/form-data" style="margin-top: 20px;">
+                <input type="file" name="archivoCsv" accept=".csv" required style="margin-bottom: 15px; display: block;">
+                <button type="submit" style="background-color: #0284c7; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                    Procesar e Integrar Datos
+                </button>
+            </form>
+
+            <div th:if="${mensaje}" style="margin-top: 20px; padding: 12px; background-color: #dcfce7; color: #166534; border-radius: 5px;">
+                <strong th:text="${mensaje}"></strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
