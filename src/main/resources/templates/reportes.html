@@ -67,8 +67,9 @@
             </table>
 
             <div style="margin-top: 20px;">
-                <button onclick="window.print()" style="background-color: #dc2626; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
-                    Exportar Reporte a PDF
+                <a th:href="@{/reportes/pdf}" class="btn" style="text-decoration: none; display: inline-block;">
+                Exportar Reporte a PDF (JasperReports)
+                </a>
                 </button>
             </div>
         </div>
